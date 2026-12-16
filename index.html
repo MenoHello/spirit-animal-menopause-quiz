@@ -1,601 +1,640 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>What's Your Menopause Spirit Animal?</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Poppins', sans-serif;
-            background-color: #ffe9e5; /* From Menopause Savvy Quiz */
-            display: flex;
-            justify-content: center;
-            align-items: flex-start; /* Align to top, not center vertically */
-            min-height: 100vh;
-            padding: 20px; /* Added padding for smaller screens */
-            box-sizing: border-box; /* Include padding in element's total width and height */
-        }
-        .quiz-container {
-            max-width: 700px;
-            margin: 40px auto; /* Centered with vertical margin */
-            padding: 20px;
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            width: 100%; /* Ensure it takes full width up to max-width */
-        }
-        /* No h1 for quiz title anymore, question acts as main heading */
-        .question-heading { /* New class for question acting as title */
-            font-family: 'Poppins', sans-serif; /* Keep consistent font */
-            font-weight: 700; /* Bold title */
-            color: #333; /* Darker color for main title */
-            font-size: 2.2em; /* Slightly larger for main title */
-            margin-bottom: 25px;
-            text-align: center;
-            line-height: 1.2;
-        }
-        .question-text { /* Renamed from .question-section to avoid conflict with former h1 slot */
-            font-size: 1.3em; /* From Menopause Savvy Quiz */
-            margin-bottom: 20px;
-            text-align: left; /* Align question text left */
-        }
-        .answers {
-            display: flex; /* Use flexbox for vertical stacking */
-            flex-direction: column;
-            gap: 10px; /* Space between buttons */
-            margin-bottom: 20px;
-        }
-        .answers button {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            font-size: 1em;
-            border: none;
-            border-radius: 10px; /* From Menopause Savvy Quiz */
-            background-color: #ffa798; /* From Menopause Savvy Quiz */
-            color: black;
-            cursor: pointer;
-            transition: background-color 0.3s;
-            font-family: 'Poppins', sans-serif;
-            text-align: left; /* Align text within button to left */
-        }
-        .answers button:hover {
-            background-color: #ffd2cb; /* From Menopause Savvy Quiz */
-        }
-        .answers button:disabled {
-            cursor: not-allowed;
-            opacity: 0.6;
-            background-color: #ccc;
-        }
-        .answers button.selected-answer {
-            background-color: #8bc34a; /* Green for selected */
-            color: white;
-        }
-        .feedback-section { /* New section for feedback and next button */
-            margin: 20px 0;
-            font-size: 1em;
-            text-align: center; /* Center the feedback and next button */
-        }
-        .next-btn {
-            background-color: white;
-            color: black;
-            border: 2px solid black;
-            padding: 10px 20px;
-            font-size: 1em;
-            cursor: pointer;
-            border-radius: 10px; /* From Menopause Savvy Quiz */
-            font-family: 'Poppins', sans-serif;
-            margin-top: 15px; /* Space above button */
-        }
-        .next-btn:hover {
-            background-color: #f0f0f0; /* Light hover for next button */
-        }
-
-        /* Final Screen Styling */
-        .final-screen {
-            text-align: center;
-        }
-        .final-screen h2 {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 700;
-            color: #333; /* Consistent color */
-            font-size: 1.8em;
-            margin-bottom: 15px;
-        }
-        .final-screen #spirit-animal-name {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 700;
-            color: #ffa798; /* Use the button color as accent */
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        .final-screen p {
-            font-size: 1em;
-            line-height: 1.6;
-            color: #333; /* Ensures text is not faded/gray */
-            margin-bottom: 8px;
-            font-style: normal; /* Remove italics */
-        }
-        .final-screen #animal-description {
-            margin-top: 20px;
-            text-align: justify;
-            max-width: 550px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* New CTA Section Styles */
-        .cta-section {
-    background-color: #E4E4E4;
-    border-radius: 20px;
-    padding: 40px 24px;
+<style>
+  .menohello-quiz-wrapper {
+    background-color: #ffe9e5;
     font-family: 'Poppins', sans-serif;
-    color: #000;
-    max-width: 800px;
-    margin: 30px auto 0 auto;
-}
-
-.cta-section h2 {
-    font-size: 28px;
-    margin-bottom: 16px;
+    padding: 40px 20px;
+    margin: 0 auto;
+  }
+  
+  .menohello-quiz-wrapper * {
+    box-sizing: border-box;
+  }
+  
+  .quiz-container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  .quiz-container .question {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #2f2a2e;
+    text-align: left;
+  }
+  
+  .quiz-container .choices {
+    text-align: left;
+  }
+  
+  .quiz-container .choices button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border: 2px solid #f47f91;
+    background-color: #fff;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.2s ease;
+  }
+  
+  .quiz-container .choices button:hover:not(:disabled) {
+    background-color: #ffc2cb;
+  }
+  
+  .quiz-container .choices button:disabled {
+    cursor: not-allowed;
+  }
+  
+  .quiz-container .choices button.selected {
+    background-color: #75b43b;
+    border-color: #517e27;
+    color: white;
+  }
+  
+  .quiz-container .choices button.grayed-out {
+    background-color: #e0e0e0;
+    border-color: #ccc;
+    color: #666;
+  }
+  
+  .quiz-container .feedback {
+    margin-top: 1rem;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #2f2a2e;
+    text-align: left;
+  }
+  
+  .quiz-container .next-button {
+    margin-top: 1.5rem;
+    display: none;
+    background-color: white;
+    color: #2f2a2e;
+    padding: 10px 20px;
+    border: 2px solid #2f2a2e;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+  }
+  
+  .quiz-container .next-button:hover {
+    background-color: #2f2a2e;
+    color: white;
+  }
+  
+  .quiz-container .quiz-results {
+    display: none;
+    text-align: left;
+  }
+  
+  .quiz-container .quiz-results h2 {
+    color: #6b3fa0;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
     text-align: center;
-    color: #000;
-}
-
-.cta-section > p {
-    font-size: 16px;
+  }
+  
+  .quiz-container .quiz-results .spirit-animal-name {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #c03558;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  
+  .quiz-container .quiz-results .symptom-sidekick {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .quiz-container .quiz-results .tagline {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #6b3fa0;
+    margin-bottom: 1.5rem;
+  }
+  
+  .quiz-container .quiz-results .description {
     line-height: 1.6;
-    margin-bottom: 32px;
+    color: #2f2a2e;
+    margin-bottom: 2rem;
+  }
+  
+  .quiz-container .cta-section {
+    background-color: #faf7f8;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+  
+  .quiz-container .cta-section h3 {
+    color: #6b3fa0;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
     text-align: center;
-    color: #000;
-}
-
-.cta-list {
+  }
+  
+  .quiz-container .cta-section p {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #2f2a2e;
+  }
+  
+  .quiz-container .cta-list {
     list-style: none;
     padding: 0;
-    margin: 0 0 32px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.cta-card {
+    margin: 0 0 2rem 0;
+  }
+  
+  .quiz-container .cta-card {
     display: block;
-    background-color: #ffffff;
-    border-radius: 16px;
-    padding: 24px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
     text-decoration: none;
-    color: #000;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    transition: background-color 0.3s, transform 0.2s;
-}
-
-.cta-card:hover {
-    background-color: #ffe0e0;
+    color: #2f2a2e;
+    border: 2px solid #f47f91;
+    transition: all 0.2s ease;
+  }
+  
+  .quiz-container .cta-card:hover {
+    background-color: #ffc2cb;
     transform: translateY(-2px);
-}
-
-.cta-card-title {
+  }
+  
+  .quiz-container .cta-card-title {
     font-weight: 600;
-    font-size: 18px;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    /* ADD THIS LINE TO CENTER THE CONTENT */
-    justify-content: center;
-}
-
-.cta-card-text {
-    font-size: 15px;
-    line-height: 1.5;
-    /* Optional: Center the text description too if desired */
-    /* text-align: center; */
-}
-
-.cta-final {
-    font-style: italic;
-    font-size: 16px;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
     text-align: center;
-    color: #000;
-}
+  }
+  
+  .quiz-container .cta-card-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  
+  .quiz-container .email-form {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid #edd4f5;
+  }
+  
+  .quiz-container .email-form h3 {
+    color: #6b3fa0;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+  
+  .quiz-container .email-form p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: #2f2a2e;
+    text-align: left;
+  }
+  
+  .quiz-container .email-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #2f2a2e;
+  }
+  
+  .quiz-container .email-form .mh-required {
+    color: #c03558;
+    margin-left: 4px;
+  }
+  
+  .quiz-container .email-form input {
+    padding: 10px;
+    width: 100%;
+    border: 2px solid #f47f91;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .quiz-container .email-form button {
+    background-color: #6b3fa0;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
+  }
+  
+  .quiz-container .email-form button:hover {
+    background-color: #517e27;
+  }
+</style>
 
-/* Responsive adjustments */
-@media (max-width: 600px) {
-    .question-heading {
-        font-size: 1.8em;
-    }
-    .question-text {
-        font-size: 1.1em;
-    }
-    .final-screen h2 {
-        font-size: 1.5em;
-    }
-    .final-screen #spirit-animal-name {
-        font-size: 2em;
-    }
-    .share-buttons button {
-        width: auto;
-        padding: 10px 20px;
-    }
-    .cta-section {
-        padding: 24px 16px;
-    }
-    .cta-section h2 {
-        font-size: 24px;
-    }
-    .cta-card {
-        padding: 18px;
-    }
-    .cta-card-title {
-        font-size: 16px;
-    }
-    .cta-card-text {
-        font-size: 14px;
-    }
-}
-        /* Responsive adjustments */
-        @media (max-width: 600px) {
-            .question-heading {
-                font-size: 1.8em;
-            }
-            .question-text {
-                font-size: 1.1em;
-            }
-            .final-screen h2 {
-                font-size: 1.5em;
-            }
-            .final-screen #spirit-animal-name {
-                font-size: 2em;
-            }
-            .share-buttons button {
-                width: auto; /* Allow natural width */
-                padding: 10px 20px;
-            }
-            .cta-section {
-                padding: 24px 16px; /* Adjust padding for smaller screens */
-            }
-            .cta-section h2 {
-                font-size: 24px;
-            }
-            .cta-card {
-                padding: 18px;
-            }
-            .cta-card-title {
-                font-size: 16px;
-            }
-            .cta-card-text {
-                font-size: 14px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="quiz-container" id="quiz-container">
+<div class="menohello-quiz-wrapper">
+  <div class="quiz-container">
+    <div id="spiritQuiz">
+      <div class="question" id="spiritQuestion"></div>
+      <div class="choices" id="spiritChoices"></div>
+      <div class="feedback" id="spiritFeedback"></div>
+      <button class="next-button" id="spiritNextBtn">Next Question</button>
     </div>
+    
+    <div class="quiz-results" id="spiritResults">
+      <h2>Your Spirit Animal Is...</h2>
+      <div class="spirit-animal-name" id="spiritAnimalName"></div>
+      <p class="symptom-sidekick"><strong>Symptom Sidekick:</strong> <span id="spiritSymptom"></span></p>
+      <p class="tagline"><strong>Tagline:</strong> "<span id="spiritTagline"></span>"</p>
+      <p class="description" id="spiritDescription"></p>
+      
+      <div class="cta-section">
+        <h3>What's Next?</h3>
+        <p>Now that you've met your menopause spirit animal, don't let menopause symptoms call the shots.</p>
+        
+        <ul class="cta-list">
+          <li>
+            <a class="cta-card" href="https://www.menohello.com/articles" target="_blank">
+              <div class="cta-card-title">📚 Explore Articles</div>
+              <div class="cta-card-text">Curious about what you're experiencing? Get clear, helpful info on your symptoms and what to do next.</div>
+            </a>
+          </li>
+          <li>
+            <a class="cta-card" href="https://www.menohello.com/symptom-relief-for-menopause" target="_blank">
+              <div class="cta-card-title">🛍️ Shop Symptom Relief</div>
+              <div class="cta-card-text">Looking for real relief? Browse curated products and support picks tailored to your symptoms.</div>
+            </a>
+          </li>
+        </ul>
+        
+        <div class="email-form">
+          <h3>Get More Wisdom from MenoHello</h3>
+          <p>Want midlife tips that actually make sense? Join our community for expert insights and support on your menopause journey.</p>
+          
+          <div class="mh-form-group">
+            <label for="spiritFirstName">First Name <span class="mh-required">*</span></label>
+            <input type="text" id="spiritFirstName" placeholder="Your First Name" required>
+          </div>
 
-    <script>
-        const questions = [
-            {
-                question: "Your go-to outfit lately is:",
-                answers: [
-                    { text: "Tank tops, flip flops, and baggy pants with hair nowhere near your neck", animal: "Hot Flash Fox" },
-                    { text: "Not what you intended to because you forgot to do the laundry", animal: "Brain Fog Bobcat" },
-                    { text: "Black.", animal: "Mood Swing Monkey" },
-                    { text: "Pajamas that double as errands-wear (No one will know, right?)", animal: "Sluggish Sloth" },
-                    { text: "A T-shirt that says “No.”", animal: "Prickly Porcupine" },
-                ]
-            },
-            {
-                question: "What’s your vibe on a girls’ night out?",
-                answers: [
-                    { text: "Instantly regretting sleeves and request a seat next to the AC", animal: "Hot Flash Fox" },
-                    { text: "Forgetting names, drink orders, and where you parked", animal: "Brain Fog Bobcat" },
-                    { text: "Laughing, crying, and yelling “OMG I LOVE YOU GUYS”", animal: "Mood Swing Monkey" },
-                    { text: "I know I just got here, but I really should get home and get some sleep.", animal: "Sluggish Sloth" },
-                    { text: "Leaving early because the room was “too loud”", animal: "Prickly Porcupine" },
-                ]
-            },
-            {
-                question: "What phrase best describes your mornings?",
-                answers: [
-                    { text: "Wake. Flash. Regretting wearing these jeans.", animal: "Hot Flash Fox" },
-                    { text: "Wake. Stare. Forgetting your phone passcode - again.", animal: "Brain Fog Bobcat" },
-                    { text: "Wake. Cry. Laugh. Rage-texting your bestie.", animal: "Mood Swing Monkey" },
-                    { text: "Wake. Sit. Considering a nap before lunch.", animal: "Sluggish Sloth" },
-                    { text: "Wake. Snap. Ordering earbuds to wear while your partner eats.", animal: "Prickly Porcupine" },
-                ]
-            },
-             {
-                question: "What’s your typical drink order?",
-                answers: [
-                    { text: "Iced everything.", animal: "Hot Flash Fox" },
-                    { text: "Um, you know, that cold, dark, sweet drink with bubbles.. What’s it called?", animal: "Brain Fog Bobcat" },
-                    { text: "Calming afternoon herbal tea - I need it after my mid-morning rage about toast crumbs.", animal: "Mood Swing Monkey" },
-                    { text: "Anything, just make sure it’s caffeinated please.", animal: "Sluggish Sloth" },
-                    { text: "2/3 caff triple ristretto affogato venti, mango to the second line, 3 scoops protein, 3 scoops berries, 2 scoop matcha, add banana, double blended, with whip, caramel drizzle, salted caramel topping, vanilla bean frappuccino.", animal: "Prickly Porcupine" },
-                ]
-            },
-            {
-                question: "Your internal monologue during a random Tuesday afternoon:",
-                answers: [
-                    { text: "Why is it suddenly 500 degrees in here?", animal: "Hot Flash Fox" },
-                    { text: "What did I come in this room for again?", animal: "Brain Fog Bobcat" },
-                    { text: "I’m fine. No, I’m furious. Wait, now I’m crying.", animal: "Mood Swing Monkey" },
-                    { text: "I'm not saying I'm tired, but I could sleep standing up.", animal: "Sluggish Sloth" },
-                    { text: "If one more person breathes near me, I swear—", animal: "Prickly Porcupine" },
-                ]
-            },
-             {
-                question: "You open the fridge and forget what you needed. You:",
-                answers: [
-                    { text: "Blame the heat. It’s obviously cooking your brain.", animal: "Hot Flash Fox" },
-                    { text: "Blink slowly and hope it comes back to you.", animal: "Brain Fog Bobcat" },
-                    { text: "Slam it shut and make dinner reservations at your favorite restaurant.", animal: "Mood Swing Monkey" },
-                    { text: "Grab some cheese, plop down and take a break.", animal: "Sluggish Sloth" },
-                    { text: "Growl and start reorganizing everything.", animal: "Prickly Porcupine" },
-                ]
-            },
-            {
-                question: "How do you respond to compliments?",
-                answers: [
-                    { text: "I’m sweating through this shirt right now, but thanks.", animal: "Hot Flash Fox" },
-                    { text: "You’re so sweet! Wait, what did you say?", animal: "Brain Fog Bobcat" },
-                    { text: "OMG STOP I’M GONNA CRY.", animal: "Mood Swing Monkey" },
-                    { text: "Thanks. It was such an effort to make this happen.", animal: "Sluggish Sloth" },
-                    { text: "Thanks for noticing. Took long enough, honestly.", animal: "Prickly Porcupine" },
-                ]
-            },
-            {
-                question: "How’s your relationship with your body?",
-                answers: [
-                    { text: "It’s in combustion mode, thanks for asking.", animal: "Hot Flash Fox" },
-                    { text: "It’s… familiar, but I forget the details.", animal: "Brain Fog Bobcat" },
-                    { text: "We fight. We make up. It’s complicated.", animal: "Mood Swing Monkey" },
-                    { text: "It’s working hard. So am I. We’ll get there eventually.", animal: "Sluggish Sloth" },
-                    { text: "It protests a lot. I protest harder.", animal: "Prickly Porcupine" },
-                ]
-            },
-             {
-                question: "You just cried because:",
-                answers: [
-                    { text: "You overheated in the dentist chair.", animal: "Hot Flash Fox" },
-                    { text: "You forgot your address - Wait is it 3584 or 8354?", animal: "Brain Fog Bobcat" },
-                    { text: "You thought someone looked at you weird. Yea, they definitely did.", animal: "Mood Swing Monkey" },
-                    { text: "Crying requires energy. Pass.", animal: "Sluggish Sloth" },
-                    { text: "Am I the only one bothered by the knife scraping noises during dinner?", animal: "Prickly Porcupine" },
-                ]
-            },
-             {
-                question: "What’s your peri/menopause superpower?",
-                answers: [
-                     { text: "Guessing what the thermostat temperature is set at.", animal: "Hot Flash Fox" },
-                    { text: "Magic - I have a thought, then Poof! It’s gone!", animal: "Brain Fog Bobcat" },
-                    { text: "Shifting emotional gears without a clutch.", animal: "Mood Swing Monkey" },
-                    { text: "Falling asleep anywhere, anytime, forever.", animal: "Sluggish Sloth" },
-                    { text: "Silencing people with a single glare.", animal: "Prickly Porcupine" },
-                ]
-            },
-            {
-                question: "Describe your texting style.",
-                answers: [
-                    { text: "All emojis. Mostly flames.", animal: "Hot Flash Fox" },
-                    { text: "Forgetting to respond for 3 days.", animal: "Brain Fog Bobcat" },
-                    { text: "Long, emotional essays with GIFs of crying cats.", animal: "Mood Swing Monkey" },
-                    { text: "Short, sweet, and often cut off mid—", animal: "Sluggish Sloth" },
-                    { text: "Passive-aggressive punctuation. Period.", animal: "Prickly Porcupine" },
-                ]
-            },
-            {
-                question: "How do you describe menopause?",
-                answers: [
-                    { text: "“It’s like wearing a heated blanket on the inside.”", animal: "Hot Flash Fox" },
-                    { text: "“You forget what you’re saying halfway through explaining it.”", animal: "Brain Fog Bobcat" },
-                    { text: "“Imagine PMS. Now give it a crown and a megaphone.”", animal: "Mood Swing Monkey" },
-                    { text: "“You’re tired, so tired.”", animal: "Sluggish Sloth" },
-                    { text: "“Every little sound is a personal attack.”", animal: "Prickly Porcupine" },
-                ]
-            },
-            {
-                question: "If you had a peri/menopause motto, it would be:",
-                answers: [
-                    { text: "“It's not easy being this hot.”", animal: "Hot Flash Fox" },
-                    { text: "“Remember. Speak. Forget. Repeat.”", animal: "Brain Fog Bobcat" },
-                    { text: "“It’s not an overreaction if it’s justified.”", animal: "Mood Swing Monkey" },
-                    { text: "“Everything is better after a nap.”", animal: "Sluggish Sloth" },
-                    { text: "“Approach with caution.”", animal: "Prickly Porcupine" },
-                ]
-            },
-        ];
+          <div class="mh-form-group">
+            <label for="spiritEmail">Email Address <span class="mh-required">*</span></label>
+            <input type="email" id="spiritEmail" placeholder="Enter your email address" required>
+          </div>
 
-        const animalProfiles = {
-            "Hot Flash Fox": {
-                symptom: "Blazing, out-of-nowhere temperature surges",
-                tagline: "Too hot to handle—blazing trails (and occasionally your sheets) with foxy finesse.",
-                description: "You're sleek, savvy—and suddenly sweating through your blouse at the grocery store. Enter your Fox era: a master of poise with a body that treats temperature like a roulette wheel. One moment you’re cool and collected, the next you're clawing at layers like they personally betrayed you. Sharp-witted and always adapting, you’ve perfected the art of the graceful meltdown. Sly, smoldering, and slightly steamed—you’re a walking contradiction in lip gloss and a cooling towel."
-            },
-            "Brain Fog Bobcat": {
-                symptom: "Memory lapses and forgetfulness",
-                tagline: "Living in the moment… because the last one’s already gone.",
-                description: "Can’t remember why you walked into the kitchen? Elusive thoughts, mysterious errands, and mid-sentence memory vanishes? Mysterious. Elusive. Occasionally spotted, but never caught. You’re in your Bobcat era. Wildly intelligent but prone to sudden vanishing acts. You roam the mental wilderness with flashes of brilliance followed by—wait, what were we talking about again? You're agile, intuitive, and always circling back… eventually."
-            },
-            "Mood Swing Monkey": {
-                symptom: "Emotional highs, lows, and everything in between",
-                tagline: "Emotion unleashed—like setting a truth-telling monkey free in a glass house.",
-                description: "One moment you're cracking jokes and radiating sunshine, the next you're ready to throw coconuts at the universe. Welcome to your Monkey era—where feelings fly fast, free, and completely unfiltered. You swing through the emotional jungle with zero apologies and maximum authenticity. From tree-top joy to ground-level grump in under a minute? That’s not instability—it’s emotional range. Wild, expressive, and impossible to cage, you're a force of nature with a flair for dramatic exits and heartfelt re-entries."
-            },
-            "Sluggish Sloth": {
-                symptom: "Slowed metabolism and fatigue",
-                tagline: "Metabolically challenged, but emotionally evolved.",
-                description: "Moves slow. Digests slow. Still fabulous—but naps are essential. You’re the nap queen, the energy minimalist, the master of doing less… but better. You glide through midlife at your own pace—with snacks in hand and zero guilt about canceling plans. Graceful in slow motion, majestic in stretchy pants, and completely unbothered by hustle culture. Resting is your cardio—and honestly, it’s iconic."
-            },
-            "Prickly Porcupine": {
-                symptom: "Irritability and overstimulation",
-                tagline: "Looks soft. Actually very sharp.",
-                description: "Don’t talk to her before coffee, or after coffee. Actually—just don’t. You don’t tolerate fools—or noise—or crowds. And while you may look cuddly, you’ve got invisible quills and a short fuse. Your boundaries are sharp, your patience is limited, and your glare could silence your neighbor’s yapping dog. It’s not that you don’t like people… okay, maybe it is. But under that prickly exterior? A heart of gold—just don’t make any sudden movements."
-            }
-        };
+          <button type="button" id="spiritSubmitBtn">Get MenoHello Wisdom</button>
+        </div>
+        
+        <p style="text-align: center; margin-top: 2rem; font-style: italic; color: #6b3fa0;">Because midlife isn't a crisis—it's your comeback season.</p>
+      </div>
+    </div>
+  </div>
+</div>
 
-        const animalConfirmations = [
-            "Nice choice—you’re clearly in touch with your inner animal!",
-            "That answer's got spirit—just like you!",
-            "Wild instincts! Let’s keep going.",
-            "Another step closer to your spirit animal reveal!",
-            "You’re answering like a pro—fierce and fabulous.",
-            "That one came straight from the animal within!",
-            "Paw-sitively perfect pick!",
-            "Your spirit animal is starting to emerge…",
-            "You’re moving through this quiz like a cheetah with purpose!",
-            "You’ve got the instincts of a wild thing.",
-            "You’re answering like someone who knows their wild side.",
-            "That pick? Pure animal magnetism.",
-            "Each answer reveals a little more of your menopause magic.",
-            "You're navigating this jungle like a wise owl.",
-            "You clearly know yourself well.",
-            "Your animal energy is rising—onward!"
-        ];
+<script>
+(function() {
+  const questions = [
+    {
+      question: "Your go-to outfit lately is:",
+      answers: [
+        { text: "Tank tops, flip flops, and baggy pants with hair nowhere near your neck", animal: "Hot Flash Fox" },
+        { text: "Not what you intended to because you forgot to do the laundry", animal: "Brain Fog Bobcat" },
+        { text: "Black. Just Black. Black on Black.", animal: "Mood Swing Monkey" },
+        { text: "Pajamas that double as errands-wear (No one will know, right?)", animal: "Sluggish Sloth" },
+        { text: "A T-shirt that says \"No.\"", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "What's your vibe on a girls' night out?",
+      answers: [
+        { text: "Instantly regretting sleeves and request a seat next to the AC", animal: "Hot Flash Fox" },
+        { text: "Forgetting names, drink orders, and where you parked", animal: "Brain Fog Bobcat" },
+        { text: "Laughing, crying, and yelling \"OMG I LOVE YOU GUYS\"", animal: "Mood Swing Monkey" },
+        { text: "I know I just got here, but I really should get home and get some sleep.", animal: "Sluggish Sloth" },
+        { text: "Leaving early because the room was \"too loud\"", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "What phrase best describes your mornings?",
+      answers: [
+        { text: "Wake. Flash. Regretting wearing these jeans.", animal: "Hot Flash Fox" },
+        { text: "Wake. Stare. Forgetting your phone passcode - again.", animal: "Brain Fog Bobcat" },
+        { text: "Wake. Cry. Laugh. Rage-texting your bestie.", animal: "Mood Swing Monkey" },
+        { text: "Wake. Sit. Considering a nap before lunch.", animal: "Sluggish Sloth" },
+        { text: "Wake. Snap. Ordering earbuds to wear while your partner eats.", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "What's your typical drink order?",
+      answers: [
+        { text: "Iced everything.", animal: "Hot Flash Fox" },
+        { text: "Um, you know, that cold, dark, sweet drink with bubbles.. What's it called?", animal: "Brain Fog Bobcat" },
+        { text: "Calming afternoon herbal tea - I need it after my mid-morning rage about toast crumbs.", animal: "Mood Swing Monkey" },
+        { text: "Anything, just make sure it's caffeinated please.", animal: "Sluggish Sloth" },
+        { text: "2/3 caff triple ristretto affogato venti, mango to the second line, 3 scoops protein, 3 scoops berries, 2 scoop matcha, add banana, double blended, with whip, caramel drizzle, salted caramel topping, vanilla bean frappuccino.", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "Your internal monologue during a random Tuesday afternoon:",
+      answers: [
+        { text: "Why is it suddenly 500 degrees in here?", animal: "Hot Flash Fox" },
+        { text: "What did I come in this room for again?", animal: "Brain Fog Bobcat" },
+        { text: "I'm fine. No, I'm furious. Wait, now I'm crying.", animal: "Mood Swing Monkey" },
+        { text: "I'm not saying I'm tired, but I could sleep standing up.", animal: "Sluggish Sloth" },
+        { text: "If one more person breathes near me, I swear—", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "You open the fridge and forget what you needed. You:",
+      answers: [
+        { text: "Blame the heat. It's obviously cooking your brain.", animal: "Hot Flash Fox" },
+        { text: "Blink slowly and hope it comes back to you.", animal: "Brain Fog Bobcat" },
+        { text: "Slam it shut and make dinner reservations at your favorite restaurant.", animal: "Mood Swing Monkey" },
+        { text: "Grab some cheese, plop down and take a break.", animal: "Sluggish Sloth" },
+        { text: "Growl and start reorganizing everything.", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "How do you respond to compliments?",
+      answers: [
+        { text: "I'm sweating through this shirt right now, but thanks.", animal: "Hot Flash Fox" },
+        { text: "You're so sweet! Wait, what did you say?", animal: "Brain Fog Bobcat" },
+        { text: "OMG STOP I'M GONNA CRY.", animal: "Mood Swing Monkey" },
+        { text: "Thanks. It was such an effort to make this happen.", animal: "Sluggish Sloth" },
+        { text: "Thanks for noticing. Took long enough, honestly.", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "How's your relationship with your body?",
+      answers: [
+        { text: "It's in combustion mode, thanks for asking.", animal: "Hot Flash Fox" },
+        { text: "It's… familiar, but I forget the details.", animal: "Brain Fog Bobcat" },
+        { text: "We fight. We make up. It's complicated.", animal: "Mood Swing Monkey" },
+        { text: "It's working hard. So am I. We'll get there eventually.", animal: "Sluggish Sloth" },
+        { text: "It protests a lot. I protest harder.", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "You just cried because:",
+      answers: [
+        { text: "You overheated in the dentist chair.", animal: "Hot Flash Fox" },
+        { text: "You forgot your address - Wait is it 3584 or 8354?", animal: "Brain Fog Bobcat" },
+        { text: "You thought someone looked at you weird. Yea, they definitely did.", animal: "Mood Swing Monkey" },
+        { text: "Crying requires energy. Pass.", animal: "Sluggish Sloth" },
+        { text: "Am I the only one bothered by the knife scraping noises during dinner?", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "What's your peri/menopause superpower?",
+      answers: [
+        { text: "Guessing what the thermostat temperature is set at.", animal: "Hot Flash Fox" },
+        { text: "Magic - I have a thought, then Poof! It's gone!", animal: "Brain Fog Bobcat" },
+        { text: "Shifting emotional gears without a clutch.", animal: "Mood Swing Monkey" },
+        { text: "Falling asleep anywhere, anytime, forever.", animal: "Sluggish Sloth" },
+        { text: "Silencing people with a single glare.", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "Describe your texting style.",
+      answers: [
+        { text: "All emojis. Mostly flames.", animal: "Hot Flash Fox" },
+        { text: "Forgetting to respond for 3 days.", animal: "Brain Fog Bobcat" },
+        { text: "Long, emotional essays with GIFs of crying cats.", animal: "Mood Swing Monkey" },
+        { text: "Short, sweet, and often cut off mid—", animal: "Sluggish Sloth" },
+        { text: "Passive-aggressive punctuation. Period.", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "How do you describe menopause?",
+      answers: [
+        { text: "\"It's like wearing a heated blanket on the inside.\"", animal: "Hot Flash Fox" },
+        { text: "\"You forget what you're saying halfway through explaining it.\"", animal: "Brain Fog Bobcat" },
+        { text: "\"Imagine PMS. Now give it a crown and a megaphone.\"", animal: "Mood Swing Monkey" },
+        { text: "\"You're tired, so tired.\"", animal: "Sluggish Sloth" },
+        { text: "\"Every little sound is a personal attack.\"", animal: "Prickly Porcupine" }
+      ]
+    },
+    {
+      question: "If you had a peri/menopause motto, it would be:",
+      answers: [
+        { text: "\"It's not easy being this hot.\"", animal: "Hot Flash Fox" },
+        { text: "\"Remember. Speak. Forget. Repeat.\"", animal: "Brain Fog Bobcat" },
+        { text: "\"It's not an overreaction if it's justified.\"", animal: "Mood Swing Monkey" },
+        { text: "\"Everything is better after a nap.\"", animal: "Sluggish Sloth" },
+        { text: "\"Approach with caution.\"", animal: "Prickly Porcupine" }
+      ]
+    }
+  ];
 
+  const animalProfiles = {
+    "Hot Flash Fox": {
+      symptom: "Blazing, out-of-nowhere temperature surges",
+      tagline: "Too hot to handle—blazing trails (and occasionally your sheets) with foxy finesse.",
+      description: "You're sleek, savvy—and suddenly sweating through your blouse at the grocery store. Enter your Fox era: a master of poise with a body that treats temperature like a roulette wheel. One moment you're cool and collected, the next you're clawing at layers like they personally betrayed you. Sharp-witted and always adapting, you've perfected the art of the graceful meltdown. Sly, smoldering, and slightly steamed—you're a walking contradiction in lip gloss and a cooling towel."
+    },
+    "Brain Fog Bobcat": {
+      symptom: "Memory lapses and forgetfulness",
+      tagline: "Living in the moment… because the last one's already gone.",
+      description: "Can't remember why you walked into the kitchen? Elusive thoughts, mysterious errands, and mid-sentence memory vanishes? Mysterious. Elusive. Occasionally spotted, but never caught. You're in your Bobcat era. Wildly intelligent but prone to sudden vanishing acts. You roam the mental wilderness with flashes of brilliance followed by—wait, what were we talking about again? You're agile, intuitive, and always circling back… eventually."
+    },
+    "Mood Swing Monkey": {
+      symptom: "Emotional highs, lows, and everything in between",
+      tagline: "Emotion unleashed—like setting a truth-telling monkey free in a glass house.",
+      description: "One moment you're cracking jokes and radiating sunshine, the next you're ready to throw coconuts at the universe. Welcome to your Monkey era—where feelings fly fast, free, and completely unfiltered. You swing through the emotional jungle with zero apologies and maximum authenticity. From tree-top joy to ground-level grump in under a minute? That's not instability—it's emotional range. Wild, expressive, and impossible to cage, you're a force of nature with a flair for dramatic exits and heartfelt re-entries."
+    },
+    "Sluggish Sloth": {
+      symptom: "Slowed metabolism and fatigue",
+      tagline: "Metabolically challenged, but emotionally evolved.",
+      description: "Moves slow. Digests slow. Still fabulous—but naps are essential. You're the nap queen, the energy minimalist, the master of doing less… but better. You glide through midlife at your own pace—with snacks in hand and zero guilt about canceling plans. Graceful in slow motion, majestic in stretchy pants, and completely unbothered by hustle culture. Resting is your cardio—and honestly, it's iconic."
+    },
+    "Prickly Porcupine": {
+      symptom: "Irritability and overstimulation",
+      tagline: "Looks soft. Actually very sharp.",
+      description: "Don't talk to her before coffee, or after coffee. Actually—just don't. You don't tolerate fools—or noise—or crowds. And while you may look cuddly, you've got invisible quills and a short fuse. Your boundaries are sharp, your patience is limited, and your glare could silence your neighbor's yapping dog. It's not that you don't like people… okay, maybe it is. But under that prickly exterior? A heart of gold—just don't make any sudden movements."
+    }
+  };
 
-        const quizContainer = document.getElementById('quiz-container');
-        let currentQuestionIndex = 0;
-        const animalScores = {}; // To tally points for each animal
+  const confirmationMessages = [
+    "Nice choice—you're clearly in touch with your inner animal!",
+    "That answer's got spirit—just like you!",
+    "Wild instincts! Let's keep going.",
+    "Another step closer to your spirit animal reveal!",
+    "You're answering like a pro—fierce and fabulous.",
+    "That one came straight from the animal within!",
+    "Paw-sitively perfect pick!",
+    "Your spirit animal is starting to emerge…",
+    "You're moving through this quiz like a cheetah with purpose!",
+    "You've got the instincts of a wild thing.",
+    "You're answering like someone who knows their wild side.",
+    "That pick? Pure animal magnetism.",
+    "Each answer reveals a little more of your menopause magic.",
+    "You're navigating this jungle like a wise owl.",
+    "You clearly know yourself well.",
+    "Your animal energy is rising—onward!"
+  ];
 
-        // Initialize scores for all animals
-        Object.keys(animalProfiles).forEach(animal => {
-            animalScores[animal] = 0;
-        });
+  let currentQuestion = 0;
+  const animalScores = {
+    "Hot Flash Fox": 0,
+    "Brain Fog Bobcat": 0,
+    "Mood Swing Monkey": 0,
+    "Sluggish Sloth": 0,
+    "Prickly Porcupine": 0
+  };
 
-        // Function to shuffle an array (Fisher-Yates algorithm)
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-        }
+  function shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
 
-        // Function to display a single question
-        function showQuestion(qIndex) {
-            const q = questions[qIndex];
-            quizContainer.innerHTML = `
-                <h1 class="question-heading">${q.question}</h1>
-                <div class="answers"></div>
-                <div class="feedback-section" id="feedback-section"></div>
-            `;
+  function showQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById("spiritQuestion").innerHTML = q.question;
+    const choicesDiv = document.getElementById("spiritChoices");
+    choicesDiv.innerHTML = "";
+    document.getElementById("spiritFeedback").innerHTML = "";
+    document.getElementById("spiritNextBtn").style.display = "none";
+    
+    const shuffledAnswers = shuffleArray(q.answers);
+    
+    shuffledAnswers.forEach(function(answer) {
+      const btn = document.createElement("button");
+      btn.innerHTML = answer.text;
+      btn.dataset.animal = answer.animal;
+      btn.onclick = function() { handleAnswer(btn); };
+      choicesDiv.appendChild(btn);
+    });
+  }
 
-            const answersDiv = quizContainer.querySelector(".answers");
-            const shuffledAnswers = [...q.answers]; // Create a copy to shuffle
-            shuffleArray(shuffledAnswers);
+  function handleAnswer(selectedButton) {
+    const allButtons = document.getElementById("spiritChoices").getElementsByTagName("button");
+    const selectedAnimal = selectedButton.dataset.animal;
+    
+    // Update score
+    animalScores[selectedAnimal]++;
+    
+    // Color code buttons
+    for (let i = 0; i < allButtons.length; i++) {
+      const btn = allButtons[i];
+      btn.disabled = true;
+      
+      if (btn === selectedButton) {
+        btn.classList.add("selected");
+      } else {
+        btn.classList.add("grayed-out");
+      }
+    }
+    
+    // Show random confirmation message
+    const randomMessage = confirmationMessages[Math.floor(Math.random() * confirmationMessages.length)];
+    document.getElementById("spiritFeedback").innerHTML = randomMessage;
+    
+    // Show next button
+    const nextBtn = document.getElementById("spiritNextBtn");
+    if (currentQuestion === questions.length - 1) {
+      nextBtn.innerHTML = "Find My Spirit Animal!";
+    }
+    nextBtn.style.display = "inline-block";
+  }
 
-            shuffledAnswers.forEach((answerData, aIndex) => {
-                const button = document.createElement("button");
-                button.textContent = answerData.text;
-                button.dataset.animal = answerData.animal; // Store animal name in dataset
-                button.onclick = (event) => handleAnswer(event.target);
-                answersDiv.appendChild(button);
-            });
-        }
+  document.getElementById("spiritNextBtn").onclick = function() {
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+  };
 
-        // Function to handle answer click
-        function handleAnswer(clickedButton) {
-            // Disable all answer buttons for the current question
-            const answerButtons = quizContainer.querySelectorAll('.answers button');
-            answerButtons.forEach(button => {
-                button.disabled = true;
-            });
+  function showResults() {
+    // Find the animal with highest score
+    let maxScore = -1;
+    let topAnimals = [];
+    
+    for (const animal in animalScores) {
+      if (animalScores[animal] > maxScore) {
+        maxScore = animalScores[animal];
+        topAnimals = [animal];
+      } else if (animalScores[animal] === maxScore) {
+        topAnimals.push(animal);
+      }
+    }
+    
+    // If tied, pick randomly
+    const finalAnimal = topAnimals[Math.floor(Math.random() * topAnimals.length)];
+    const profile = animalProfiles[finalAnimal];
+    
+    // Display results
+    document.getElementById("spiritQuiz").style.display = "none";
+    document.getElementById("spiritResults").style.display = "block";
+    document.getElementById("spiritAnimalName").innerHTML = finalAnimal;
+    document.getElementById("spiritSymptom").innerHTML = profile.symptom;
+    document.getElementById("spiritTagline").innerHTML = profile.tagline;
+    document.getElementById("spiritDescription").innerHTML = profile.description;
+  }
 
-            // Highlight the selected answer
-            clickedButton.classList.add('selected-answer');
+  document.getElementById("spiritSubmitBtn").onclick = async function() {
+    const firstName = document.getElementById("spiritFirstName").value.trim();
+    const emailInput = document.getElementById("spiritEmail").value.trim();
+    
+    if (!firstName) {
+      alert("Please enter your first name.");
+      document.getElementById("spiritFirstName").focus();
+      return;
+    }
 
-            // Record the score for the selected animal
-            const selectedAnimal = clickedButton.dataset.animal;
-            animalScores[selectedAnimal]++;
+    if (!emailInput || !emailInput.includes("@")) {
+      alert("Please enter a valid email address.");
+      document.getElementById("spiritEmail").focus();
+      return;
+    }
 
-            // Get a random confirmation message
-            const randomConfirmation = animalConfirmations[Math.floor(Math.random() * animalConfirmations.length)];
+    const quizData = {
+      formType: "Quiz",
+      email: emailInput,
+      firstName: firstName,
+      lastName: "",
+      age: 0,
+      message: "Completed Spirit Animal Quiz",
+      newsletter: "Yes"
+    };
 
-            // Display feedback message and the "Next Question" button
-            const feedbackSection = document.getElementById("feedback-section");
-            feedbackSection.innerHTML = `
-                <p>${randomConfirmation}</p>
-                <button class="next-btn" onclick="nextQuestion()">
-                    ${currentQuestionIndex === questions.length - 1 ? 'Find My Spirit Animal!' : 'Next Question'}
-                </button>
-            `;
-        }
+    try {
+      fetch('https://script.google.com/macros/s/AKfycbx0OCnUmx5AEgYUusFJ81J5qQRT4NBY8_4s2pDV8H2eD6EM06xENXl5SIH95cZfILep/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(quizData)
+      });
+      
+      const emailForm = document.querySelector(".email-form");
+      emailForm.innerHTML = "<p style='text-align: center; font-size: 1.2rem; color: #6b3fa0;'>Thank you, " + firstName + "! Check your inbox for MenoHello wisdom. 💜</p>";
+    
+    } catch (e) {
+      console.error("Submission failed", e);
+    }
+  };
 
-        // Function to advance to the next question or show final screen
-        function nextQuestion() {
-            currentQuestionIndex++;
-            if (currentQuestionIndex < questions.length) {
-                showQuestion(currentQuestionIndex);
-            } else {
-                showFinalScreen();
-            }
-        }
-
-        // Function to determine and display the final Spirit Animal
-        function showFinalScreen() {
-            let maxScore = -1;
-            let topAnimals = [];
-
-            for (const animal in animalScores) {
-                if (animalScores[animal] > maxScore) {
-                    maxScore = animalScores[animal];
-                    topAnimals = [animal]; // Start new list if a new max is found
-                } else if (animalScores[animal] === maxScore) {
-                    topAnimals.push(animal); // Add to list if tied
-                }
-            }
-
-            // Handle ties: randomly select one from topAnimals
-            const finalSpiritAnimal = topAnimals[Math.floor(Math.random() * topAnimals.length)];
-            const profile = animalProfiles[finalSpiritAnimal];
-
-            quizContainer.innerHTML = `
-                <div class="final-screen">
-                    <h2>Your Spirit Animal Is...</h2>
-                    <h3 id="spirit-animal-name">${finalSpiritAnimal}</h3>
-                    <p id="symptom-sidekick"><b>Symptom Sidekick:</b> ${profile.symptom}</p>
-                    <p id="tagline"><b>Tagline:</b> “${profile.tagline}”</p>
-                    <p id="animal-description">${profile.description}</p>
-
-                    <div class="cta-section">
-                        <h2>What’s Next?</h2>
-                        <p>Now that you’ve met your menopause spirit animal, don’t let menopause symptoms call the shots.</p>
-                        
-                        <ul class="cta-list">
-                            <li>
-                                <a class="cta-card" href="https://www.menohello.com/articles" target="_blank">
-                                    <div class="cta-card-title">📚 Explore Articles</div>
-                                    <div class="cta-card-text">Curious about what you’re experiencing? Get clear, helpful info on your symptoms and what to do next.</div>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="cta-card" href="https://www.menohello.com/symptom-relief-for-menopause" target="_blank">
-                                    <div class="cta-card-title">🛍️ Shop Symptom Relief</div>
-                                    <div class="cta-card-text">Looking for real relief? Browse curated products and support picks tailored to your symptoms.</div>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="cta-card" href="https://www.menohello.com/newsletter-register" target="_blank">
-                                    <div class="cta-card-title">📬 Sign Up Here</div>
-                                    <div class="cta-card-text">Want midlife tips that actually make sense? Join our newsletter for expert advice, wit that gets it, and support with zero side-eye.</div>
-                                </a>
-                            </li>
-                        </ul>
-
-                        <p class="cta-final">Because midlife isn’t a crisis—it’s your comeback season.</p>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Initialize the quiz when the page loads
-        document.addEventListener('DOMContentLoaded', () => {
-            showQuestion(currentQuestionIndex);
-        });
-    </script>
-</body>
-</html>
+  // Initialize the quiz
+  showQuestion();
+})();
+</script>
