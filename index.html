@@ -742,3 +742,81 @@
   showQuestion();
 })();
 </script>
+
+<script>
+(function () {
+  function getQuizHeight() {
+    var root = document.documentElement;
+    var body = document.body;
+    var wrapper = document.querySelector(".menohello-quiz-wrapper");
+    var wrapperBottom = 0;
+
+    if (wrapper) {
+      var rect = wrapper.getBoundingClientRect();
+      wrapperBottom = rect.bottom + window.scrollY;
+    }
+
+    return Math.ceil(Math.max(
+      root ? root.scrollHeight : 0,
+      root ? root.offsetHeight : 0,
+      body ? body.scrollHeight : 0,
+      body ? body.offsetHeight : 0,
+      wrapperBottom
+    ));
+  }
+
+  var lastHeight = 0;
+  var resizeFrame = null;
+
+  function sendQuizHeight() {
+    if (window.parent === window) return;
+    var height = getQuizHeight();
+    if (height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage({
+        type: "menohello-resize",
+        height: height
+      }, "*");
+    }
+  }
+
+  function scheduleQuizHeight() {
+    if (resizeFrame !== null) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(function () {
+      resizeFrame = null;
+      sendQuizHeight();
+    });
+  }
+
+  window.addEventListener("load", scheduleQuizHeight);
+  window.addEventListener("resize", scheduleQuizHeight);
+  window.addEventListener("orientationchange", scheduleQuizHeight);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleQuizHeight);
+  }
+
+  if (window.ResizeObserver) {
+    var resizeObserver = new ResizeObserver(scheduleQuizHeight);
+    resizeObserver.observe(document.documentElement);
+    var wrapper = document.querySelector(".menohello-quiz-wrapper");
+    if (wrapper) resizeObserver.observe(wrapper);
+  }
+
+  if (window.MutationObserver) {
+    var mutationObserver = new MutationObserver(scheduleQuizHeight);
+    mutationObserver.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      characterData: true
+    });
+  }
+
+  scheduleQuizHeight();
+  setTimeout(scheduleQuizHeight, 150);
+  setTimeout(scheduleQuizHeight, 500);
+  setTimeout(scheduleQuizHeight, 1200);
+})();
+</script>
+
