@@ -140,7 +140,19 @@
   .quiz-container .profile-summary {
     line-height: 1.7;
     color: #2f2a2e;
-    margin: 1.5rem 0 2rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .quiz-container .profile-closing-line {
+    background: #ffe9e5;
+    border-left: 4px solid #c03558;
+    border-radius: 0 10px 10px 0;
+    color: #6b3fa0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 0 0 2rem;
+    padding: 1rem 1.15rem;
   }
   .quiz-container .share-button {
     display: block;
@@ -286,6 +298,7 @@
       <p class="profile-section"><strong>Habits:</strong> <span id="spiritHabits"></span></p>
       <p class="profile-section profile-motto"><strong>Motto:</strong> “<span id="spiritMotto"></span>”</p>
       <p class="profile-summary" id="spiritSummary"></p>
+      <p class="profile-closing-line" id="spiritClosingLine"></p>
       <button class="share-button" id="spiritShareBtn" type="button">Share My Spirit Animal</button>
       <p class="share-feedback" id="spiritShareFeedback" aria-live="polite"></p>
 
@@ -436,37 +449,43 @@
       personality: "Dramatic, glamorous, never subtle.",
       habits: "Strips layers mid-sentence, controls every thermostat, carries a portable fan like an accessory.",
       motto: "It's not easy being this hot.",
-      summary: "Welcome to your Flamingo era! Your internal furnace has one setting, and it didn't consult you. You don't do subtle temperature changes, and you certainly don't suffer in silence. You've become a meteorologist, a layering expert and the only person at the table asking if it's warm in here. Dramatic? Perhaps. Overheated? Absolutely. And if someone says they're cold, well, that's what blankets are for, Brenda."
+      summary: "Welcome to your Flamingo era! Your internal furnace has one setting, and it didn't consult you. You don't do subtle temperature changes, and you certainly don't suffer in silence. You've become a meteorologist, a layering expert and the only person at the table asking if it's warm in here. Dramatic? Perhaps. Overheated? Absolutely.",
+      closingLine: "And if someone says they're cold, well, that's what blankets are for, Brenda."
     },
     "Scatterbrained Squirrel": {
       personality: "Enthusiastic, resourceful, easily sidetracked. Sharp as ever, just with 27 tabs open.",
       habits: "Puts things \"somewhere safe\" never to be seen again, walks into rooms for no known reason, starts five tasks and finishes a snack.",
       motto: "Too many tabs. Not enough RAM.",
-      summary: "Welcome to your Squirrel era! You've got places to go, things to do, and approximately 38 thoughts competing for your attention. Unfortunately, the one you actually need has just disappeared. You're clever, resourceful, and always busy doing something—although what that something was is currently under investigation. Your brain hasn't quit; it's just filing things under a system known only to itself. The brilliant ideas are still in there. They just have a habit of showing up at 3 a.m., uninvited and fully formed."
+      summary: "Welcome to your Squirrel era! You've got places to go, things to do, and approximately 38 thoughts competing for your attention. Unfortunately, the one you actually need has just disappeared. You're clever, resourceful, and always busy doing something—although what that something was is currently under investigation. Your brain hasn't quit; it's just filing things under a system known only to itself. The brilliant ideas are still in there.",
+      closingLine: "They just have a habit of showing up at 3 a.m., uninvited and fully formed."
     },
     "Mood Swing Monkey": {
       personality: "Big-hearted, loud, all feelings at once.",
       habits: "Cries at dog food commercials, sends voice memos, quits the group chat and rejoins.",
       motto: "I love you all. Leave me alone.",
-      summary: "Welcome to your Monkey era! You feel everything at full volume, and subtlety has never been your strong suit. A minor inconvenience can become a full emotional event, a happy moment can make you unexpectedly sentimental, and your feelings occasionally arrive before you've had a chance to figure out what they are. You're affectionate, expressive, fiercely loyal, and just as likely to declare that you love everyone as you are to need a little space from them. Life with you is many things, and boring isn't one."
+      summary: "Welcome to your Monkey era! You feel everything at full volume, and subtlety has never been your strong suit. A minor inconvenience can become a full emotional event, a happy moment can make you unexpectedly sentimental, and your feelings occasionally arrive before you've had a chance to figure out what they are. You're affectionate, expressive, fiercely loyal, and just as likely to declare that you love everyone as you are to need a little space from them.",
+      closingLine: "Life with you is many things, and boring isn't one."
     },
     "Sleepy Sloth": {
       personality: "Calm, cozy, strategic with energy.",
       habits: "Cancels plans, naps with intention, is in pajamas by 6.",
       motto: "Bra's off, day's over.",
-      summary: "Welcome to your Sloth era! You've discovered that energy is a currency, and you're no longer spending it on just anyone. Your calendar has learned that not every invitation deserves a yes, and hustle culture can carry on without you. You're not missing out. You're simply making more selective use of your time, energy, and enthusiasm. And if something can wait until tomorrow, well, tomorrow sounds like a much better time for it."
+      summary: "Welcome to your Sloth era! You've discovered that energy is a currency, and you're no longer spending it on just anyone. Your calendar has learned that not every invitation deserves a yes, and hustle culture can carry on without you. You're not missing out. You're simply making more selective use of your time, energy, and enthusiasm.",
+      closingLine: "And if something can wait until tomorrow, well, tomorrow sounds like a much better time for it."
     },
     "Prickly Porcupine": {
       personality: "Dry, sharp, allergic to nonsense.",
       habits: "Hears chewing from two rooms away, needs personal space, communicates by eyebrow.",
       motto: "My patience has left without forwarding details.",
-      summary: "Welcome to your Porcupine era! You used to be able to tune out background noise. Now you can hear someone breathing loudly from two rooms away, and you're not sure you'll ever recover. Your tolerance for nonsense left sometime around your last good night's sleep. You aren't necessarily angry, but you'd like the world to lower its volume. Underneath those quills is a lovely person, best admired from a respectful distance."
+      summary: "Welcome to your Porcupine era! You used to be able to tune out background noise. Now you can hear someone breathing loudly from two rooms away, and you're not sure you'll ever recover. Your tolerance for nonsense left sometime around your last good night's sleep. You aren't necessarily angry, but you'd like the world to lower its volume.",
+      closingLine: "Underneath those quills is a lovely person, best admired from a respectful distance."
     },
     "Honey Badger": {
       personality: "Fearless, liberated, done people-pleasing.",
       habits: "Says no without explaining, returns the cold entrée, wears what she wants.",
       motto: "People-pleasing? Sorry, we no longer carry that.",
-      summary: "Welcome to your Badger era! You've reached the point where saying no doesn't require a lengthy explanation or three days of guilt. The part of you that worried what everyone thought has officially retired. You know what you like, what you don't, and what you're no longer willing to put up with. Other people's expectations? Not your assignment. You're fearless, independent, and gloriously uninterested in being everyone's favorite person. Turns out, freedom looks pretty good on you."
+      summary: "Welcome to your Badger era! You've reached the point where saying no doesn't require a lengthy explanation or three days of guilt. The part of you that worried what everyone thought has officially retired. You know what you like, what you don't, and what you're no longer willing to put up with. Other people's expectations? Not your assignment. You're fearless, independent, and gloriously uninterested in being everyone's favorite person.",
+      closingLine: "Turns out, freedom looks pretty good on you."
     }
   };
 
@@ -486,8 +505,34 @@
     "Each answer reveals a little more of your menopause magic.",
     "You're navigating this jungle like a wise owl.",
     "You clearly know yourself well.",
-    "Your animal energy is rising—onward!"
+    "Your animal energy is rising—onward!",
+    "That's another clue for the big reveal.",
+    "Your answers are painting quite a picture.",
+    "Filed under: excellent instincts.",
+    "Your spirit animal is getting harder to keep secret.",
+    "You're making this look almost effortless.",
+    "Another excellent clue from the wild.",
+    "Trust those instincts. Next question!",
+    "The plot thickens. Keep going!"
   ];
+
+  let confirmationMessageDeck = [];
+  let lastConfirmationMessage = null;
+
+  function getNextConfirmationMessage() {
+    if (confirmationMessageDeck.length === 0) {
+      confirmationMessageDeck = shuffleArray(confirmationMessages);
+      if (confirmationMessageDeck.length > 1 &&
+          confirmationMessageDeck[0] === lastConfirmationMessage) {
+        const swapIndex = 1 + Math.floor(Math.random() * (confirmationMessageDeck.length - 1));
+        [confirmationMessageDeck[0], confirmationMessageDeck[swapIndex]] =
+          [confirmationMessageDeck[swapIndex], confirmationMessageDeck[0]];
+      }
+    }
+    const message = confirmationMessageDeck.shift();
+    lastConfirmationMessage = message;
+    return message;
+  }
 
   const animalNames = Object.keys(animalProfiles);
   let currentQuestion = 0;
@@ -550,8 +595,8 @@
       btn.classList.remove("grayed-out");
       btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
     }
-    const randomMessage = confirmationMessages[Math.floor(Math.random() * confirmationMessages.length)];
-    document.getElementById("spiritFeedback").textContent = randomMessage + " You can still change your answer before moving on."; 
+    const confirmationMessage = getNextConfirmationMessage();
+    document.getElementById("spiritFeedback").textContent = confirmationMessage + " You can still change your answer before moving on."; 
     const nextBtn = document.getElementById("spiritNextBtn");
     nextBtn.textContent = currentQuestion === questions.length - 1 ? "Find My Spirit Animal!" : "Next Question";
     nextBtn.style.display = "inline-block";
@@ -591,6 +636,7 @@
     document.getElementById("spiritHabits").textContent = profile.habits;
     document.getElementById("spiritMotto").textContent = profile.motto;
     document.getElementById("spiritSummary").textContent = profile.summary;
+    document.getElementById("spiritClosingLine").textContent = profile.closingLine;
     document.getElementById("spiritRestartBtn").style.display = "inline-block";
   }
 
@@ -638,6 +684,8 @@
     currentQuestion = 0;
     currentAnswerAnimal = null;
     finalAnimalResult = null;
+    confirmationMessageDeck = [];
+    lastConfirmationMessage = null;
     document.getElementById("spiritShareFeedback").textContent = "";
     animalScores = createEmptyScores();
     document.getElementById("spiritResults").style.display = "none";
